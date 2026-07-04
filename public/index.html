@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Inventos Kart 🏁</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎</text></svg>">
+</head>
+<body>
+
+  <!-- Tela 1: entrar -->
+  <section id="screen-join" class="screen active">
+    <div class="panel">
+      <h1 class="logo">INVENTOS<span>KART</span></h1>
+      <p class="tagline">Corrida multiplayer das lendas da tecnologia 🏁</p>
+      <input id="input-name" type="text" maxlength="16" placeholder="Seu nome, belesma" autocomplete="off">
+      <button id="btn-join" class="big">🏎 Entrar na sala</button>
+      <p class="hint">Manda o link pros amigos — com 3 pilotos prontos, a corrida começa!</p>
+    </div>
+  </section>
+
+  <!-- Tela 2: escolher personagem -->
+  <section id="screen-select" class="screen">
+    <h2>Escolhe teu piloto</h2>
+    <div id="char-grid"></div>
+    <button id="btn-confirm-char" class="big" disabled>Confirmar piloto ✅</button>
+  </section>
+
+  <!-- Tela 3: lobby -->
+  <section id="screen-lobby" class="screen">
+    <div class="panel wide">
+      <h2>Sala de espera</h2>
+      <p id="lobby-status">…</p>
+      <div id="lobby-players"></div>
+      <div class="lobby-actions">
+        <button id="btn-ready" class="big">✅ TÔ PRONTO, BELESMA!</button>
+        <button id="btn-change-char" class="ghost">Trocar piloto</button>
+      </div>
+      <p class="hint">Controles: setas ou WASD pra dirigir · ESPAÇO usa o item 🍌🚀</p>
+    </div>
+  </section>
+
+  <!-- Tela 4: jogo -->
+  <section id="screen-game" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div id="touch-controls">
+      <div class="t-group left">
+        <button id="t-left">◀</button>
+        <button id="t-right">▶</button>
+      </div>
+      <div class="t-group right">
+        <button id="t-item">🎁</button>
+        <button id="t-brake">🛑</button>
+        <button id="t-gas">🅰</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tela 5: resultado -->
+  <section id="screen-results" class="screen">
+    <div class="panel wide">
+      <h2>🏁 Resultado da corrida</h2>
+      <div id="podium"></div>
+      <p class="hint">Voltando pra sala de espera em instantes…</p>
+    </div>
+  </section>
+
+  <button id="btn-mute" title="ligar/desligar som">🔊</button>
+
+  <script src="js/sfx.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
